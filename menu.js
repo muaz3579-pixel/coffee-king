@@ -24,13 +24,13 @@ function renderGrid() {
   );
   grid.innerHTML = items.map(i => `
     <article class="product">
-      <div class="product-img">${i.name[0]}
+      <a class="product-img" href="product.html?id=${i.id}" aria-label="${i.name}">${i.name[0]}
         <img src="images/menu/${slug(i.name)}.jpg" alt="${i.name}" loading="lazy" onerror="this.remove()">
         ${i.popular ? '<span class="badge-pop">Popular</span>' : ''}
-      </div>
+      </a>
       <div class="product-body">
         <div class="product-meta">${i.category} · ★ ${i.rating}</div>
-        <h3>${i.name}</h3>
+        <h3><a href="product.html?id=${i.id}">${i.name}</a></h3>
         <p>${i.desc}</p>
         <div class="product-foot">
           <span class="price">${i.price} Birr</span>
