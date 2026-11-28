@@ -22,7 +22,7 @@ $$('.tab').forEach(t => t.addEventListener('click', () => {
 // Number each menu item (--i) so they flip in one after another
 $$('.panel').forEach(p => [...p.children].forEach((item, i) => item.style.setProperty('--i', i)));
 // Menu photo preview
-const peek = $('#peek'), pImg = peek.querySelector('img'), pCap = peek.querySelector('figcaption');
+if ($('#peek')) { const peek = $('#peek'), pImg = peek.querySelector('img'), pCap = peek.querySelector('figcaption');}
 const nameOf = item => item.querySelector('span').textContent;
 const slug = t => t.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 const srcOf = item => item.dataset.img || `images/menu/${slug(nameOf(item))}.jpg`;

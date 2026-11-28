@@ -27,13 +27,14 @@
 </a>
     <nav aria-label="Main">
       <ul id="menuList">
-        <li><a href="#why">Why us</a></li>
-        <li><a href="#menu">Menu</a></li>
-        <li><a href="#reviews">Reviews</a></li>
-        <li><a href="#faq">FAQ</a></li>
-        <li><a href="#contact" class="btn btn-gold">Visit us</a></li>
+        <li><a href="index.html" aria-current="page">Home</a></li>
+        <li><a href="menu.html">Menu</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="faq.html">FAQ</a></li>
       </ul>
     </nav>
+    <a href="cart.html" class="cart-link" aria-label="Cart"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 7h12l-1 13H7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg><span id="cartCount">0</span></a>
     <button class="burger" id="burger" aria-label="Toggle menu" aria-expanded="false" aria-controls="menuList"><i></i><i></i><i></i></button>
   </div>
 </header>
@@ -174,7 +175,7 @@
   </div>
 </footer>
 
-<figure class="peek" id="peek" aria-hidden="true"><img alt=""><figcaption></figcaption></figure>
+<script src="cart.js"></script>
 <script src="script.js"></script>
 </body>
 </html>

@@ -25,3 +25,5 @@ const MENU = [
 ];
 
 const CATEGORIES = ['Coffee', 'Cake', 'Desserts', 'Breakfast', 'Cold Drinks'];
+// Delivery and promo rules. Change these numbers to match the shop.
+const SETTINGS = { deliveryFee: 50, freeDeliveryOver: 1000, promoCode: 'KING25', promoPercent: 25, promoCode: 'COFFEE20', promoPercent: 20 };
