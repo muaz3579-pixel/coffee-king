@@ -1,7 +1,7 @@
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 
 // Footer year
-$('#yr').textContent = new Date().getFullYear();
+if ($('#yr')) $('#yr').textContent = new Date().getFullYear();
 
 // Mobile menu
 const burger = $('#burger'), list = $('#menuList');
@@ -21,6 +21,47 @@ $$('.tab').forEach(t => t.addEventListener('click', () => {
 }));
 // Number each menu item (--i) so they flip in one after another
 $$('.panel').forEach(p => [...p.children].forEach((item, i) => item.style.setProperty('--i', i)));
+// Menu photo preview
+const peek = $('#peek'), pImg = peek.querySelector('img'), pCap = peek.querySelector('figcaption');
+const nameOf = item => item.querySelector('span').textContent;
+const slug = t => t.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+const srcOf = item => item.dataset.img || `images/menu/${slug(nameOf(item))}.jpg`;
+
+const move = e => {
+  const x = Math.min(e.clientX + 24, innerWidth - peek.offsetWidth - 12);
+  const y = Math.min(Math.max(e.clientY - peek.offsetHeight / 2, 12), innerHeight - peek.offsetHeight - 12);
+  peek.style.transform = `translate(${x}px,${y}px)`;
+};
+
+$$('.item').forEach(item => {
+  item.tabIndex = 0;                       // keyboard users can reach every item
+  const show = e => {
+    pImg.src = srcOf(item);
+    pCap.textContent = nameOf(item);
+    peek.classList.add('on');
+    if (e.clientX) move(e);                // mouse: follow the cursor
+    else { const r = item.getBoundingClientRect(); move({clientX: r.right - 260, clientY: r.top}); }  // keyboard focus
+  };
+  const hide = () => peek.classList.remove('on');
+  item.addEventListener('mouseenter', show);
+  item.addEventListener('mousemove', move);
+  item.addEventListener('focus', show);
+  item.addEventListener('mouseleave', hide);
+  item.addEventListener('blur', hide);
+});
+pImg.addEventListener('error', () => peek.classList.remove('on'));  // missing photo: hide instead of showing a broken icon
+
+// Touch screens: tap an item to open its photo inline
+if (matchMedia('(hover:none)').matches) {
+  $$('.item').forEach(item => item.addEventListener('click', () => {
+    let t = item.querySelector('.thumb');
+    if (!t) {
+      t = new Image(); t.className = 'thumb'; t.alt = nameOf(item); t.src = srcOf(item);
+      t.onerror = () => t.remove();
+      item.append(t);
+    } else t.classList.toggle('hide');
+  }));
+}
 
 // Scroll reveal
 const io = new IntersectionObserver(entries => entries.forEach(e => {
@@ -45,7 +86,7 @@ if (matchMedia('(hover:hover)').matches && !matchMedia('(prefers-reduced-motion:
 }
 
 // Contact form validation
-const form = $('#form'), ok = $('#ok');
+if ($('#form')) {const form = $('#form'), ok = $('#ok');}
 const rules = {
   name: v => v.trim().length < 2 && 'Please enter your full name.',
   email: v => !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim()) && 'Please enter a valid email address.',

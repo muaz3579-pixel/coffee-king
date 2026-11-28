@@ -19,8 +19,9 @@ const MENU = [
   { id: 'b3', name: 'Cinnamon Roll', category: 'Breakfast', price: 350, rating: 4.7, popular: false, desc: 'Soft roll with cinnamon sugar.' },
   // Cake and Desserts
   { id: 'k1', name: 'Chocolate Cake', category: 'Cake', price: 200, rating: 4.8, popular: true, desc: 'Moist dark chocolate layers.' },
-  { id: 'e1', name: 'Baklava', category: 'Desserts', price: 300, rating: 4.7, popular: false, desc: 'Layered pastry with nuts and honey.' }
-  // Tea and Lunch: add your own items here, with your own prices.
+  { id: 'e1', name: 'Baklava', category: 'Desserts', price: 300, rating: 4.7, popular: false, desc: 'Layered pastry with nuts and honey.' },
+  { id: 'k2', name: 'Caramel Cake', category: 'Desserts', price: 300, rating: 4.7, popular: false, desc: 'Moist, fluffy cake layered with creamy caramel filling and finished with a luscious golden caramel topping.' },
+  { id: 'k3', name: 'Tiramisu Cake', category: 'Desserts', price: 300, rating: 4.7, popular: false, desc: 'Delicate coffee-infused sponge layered with smooth mascarpone cream and finished with a dusting of cocoa.' }
 ];
 
-const CATEGORIES = ['Coffee', 'Tea', 'Cake', 'Desserts', 'Breakfast', 'Lunch', 'Cold Drinks'];
+const CATEGORIES = ['Coffee', 'Cake', 'Desserts', 'Breakfast', 'Cold Drinks'];

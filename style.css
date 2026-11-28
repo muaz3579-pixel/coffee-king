@@ -91,7 +91,19 @@ nav .btn{min-height:42px;padding:0 1.3rem}
 .item span{font-family:var(--serif);font-size:1.25rem}
 .item::after{content:"";order:2;flex:1;border-bottom:1px dotted var(--mute);opacity:.4}
 .item b{order:3;color:var(--gold);white-space:nowrap}
-
+/* ===== Menu hover preview ===== */
+.item{cursor:pointer;transition:padding .25s,background .25s}
+.item:hover,.item:focus-visible{padding-inline:.8rem;background:var(--card)}
+.peek{position:fixed;top:0;left:0;z-index:60;width:240px;margin:0;overflow:hidden;border-radius:var(--r);background:var(--roast);border:1px solid rgba(212,162,76,.5);box-shadow:0 24px 50px -12px rgba(0,0,0,.7);opacity:0;pointer-events:none;transform:translate(-9999px,0);transition:opacity .2s}
+.peek.on{opacity:1}
+.peek img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.peek figcaption{padding:.7rem 1rem;font-family:var(--serif);color:var(--gold)}
+@media(hover:none){
+  .peek{display:none}
+  .item{flex-wrap:wrap}
+  .thumb{flex-basis:100%;order:5;margin-top:.6rem;border-radius:12px;aspect-ratio:4/3;object-fit:cover}
+  .thumb.hide{display:none}
+}
 /* ===== FAQ ===== */
 .faq{max-width:760px;margin-top:2.5rem}
 details{border-bottom:1px solid var(--line)}
