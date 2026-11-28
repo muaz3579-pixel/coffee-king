@@ -76,6 +76,12 @@ function placeOrder(e) {
 if (!cartLines().length) {
   layout.innerHTML = '<p class="lead">Your cart is empty. <a class="link" href="menu.html">Browse the menu</a></p>';
 } else {
+const profile = getProfile();
+if (profile) {
+  document.getElementById('name').value = profile.name;
+  document.getElementById('phone').value = profile.phone;
+  document.getElementById('address').value = profile.address;
+} 
   renderSummary();
   Object.keys(rules).forEach(k => document.getElementById(k).addEventListener('input', () => check(k)));
   form.addEventListener('submit', placeOrder);

@@ -229,3 +229,27 @@ nav a[aria-current=page]{color:var(--gold)}
 a.product{color:inherit}
 .product-body h3 a:hover{color:var(--gold)}
 @media(max-width:860px){.detail{grid-template-columns:1fr}}
+
+/* ===== Account page ===== */
+.account-page{padding-block:3rem 5rem}
+.account-grid{display:grid;grid-template-columns:1fr 1.2fr;gap:2.5rem;margin-top:2rem;align-items:start}
+.panel-card{padding:1.6rem;background:var(--card);border:1px solid var(--line);border-radius:var(--r)}
+.panel-card h2{font-size:1.5rem;margin-bottom:1rem}
+.panel-card form{display:grid;gap:1rem}
+.saved{min-height:1.3em;color:var(--gold);font-size:.9rem}
+.order-card{padding:1rem 0;border-bottom:1px solid var(--line)}
+.order-top{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;font-weight:700}
+.order-top span:last-child{color:var(--gold)}
+.order-card p{margin-top:.3rem;color:var(--mute);font-size:.9rem}
+.status{display:inline-block;margin-top:.4rem;padding:.15rem .7rem;border-radius:999px;border:1px solid var(--gold);color:var(--gold);font-size:.8rem}
+.signout{min-height:44px;margin-top:1.2rem;background:none;border:0;color:var(--mute);font:inherit;text-decoration:underline;cursor:pointer}
+@media(max-width:860px){.account-grid{grid-template-columns:1fr}}
+
+/* ===== Information pages ===== */
+.page{padding-block:3rem 5rem}
+.prose{max-width:720px;margin:1.5rem 0 2.5rem}
+.prose h2{margin:2rem 0 .5rem;font-size:1.5rem}
+.prose p{margin-bottom:1rem;color:var(--mute)}
+.page .grid3{margin-top:0}
+.cta-line{margin-top:2.5rem}
+.page .contact-grid{margin-top:2rem}

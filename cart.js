@@ -51,3 +51,16 @@ function totals() {
   const delivery = subtotal === 0 || afterDiscount >= SETTINGS.freeDeliveryOver ? 0 : SETTINGS.deliveryFee;
   return { subtotal, discount, delivery, total: afterDiscount + delivery };
 }
+
+const PROFILE_KEY = 'coffeeKingProfile';
+
+function getProfile() {
+  try { return JSON.parse(localStorage.getItem(PROFILE_KEY)); }
+  catch { return null; }
+}
+function saveProfile(p) { localStorage.setItem(PROFILE_KEY, JSON.stringify(p)); }
+
+function getOrders() {
+  try { return JSON.parse(localStorage.getItem('coffeeKingOrders')) || []; }
+  catch { return []; }
+}
